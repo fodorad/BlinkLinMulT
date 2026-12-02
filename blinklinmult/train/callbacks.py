@@ -245,7 +245,7 @@ class PredictionWriter(L.Callback):
     def __init__(self, output_dir: Path):
         self.output_dir = Path(output_dir)
 
-    def on_test_epoch_end(  # ty: ignore[invalid-method-override]
+    def on_test_epoch_end(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,
         pl_module: BlinkLightningModule,  # noqa: ARG002
@@ -292,7 +292,7 @@ class PerDatasetReport(L.Callback):
     def __init__(self, output_dir: Path):
         self.output_dir = Path(output_dir)
 
-    def on_test_epoch_end(  # ty: ignore[invalid-method-override]
+    def on_test_epoch_end(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,
         pl_module: BlinkLightningModule,  # noqa: ARG002
@@ -362,7 +362,7 @@ class PlotCallback(L.Callback):
     def __init__(self, output_dir: Path):
         self.output_dir = Path(output_dir)
 
-    def on_test_epoch_end(  # ty: ignore[invalid-method-override]
+    def on_test_epoch_end(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,
         pl_module: BlinkLightningModule,  # noqa: ARG002
@@ -626,7 +626,7 @@ class TestCheckpointer(L.Callback):
         """
         return "|".join(pl_module.scored_targets)
 
-    def on_test_start(  # ty: ignore[invalid-method-override]
+    def on_test_start(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,  # noqa: ARG002
         pl_module: BlinkLightningModule,
@@ -680,7 +680,7 @@ class TestCheckpointer(L.Callback):
             "already scored."
         )
 
-    def on_test_batch_end(  # ty: ignore[invalid-method-override]
+    def on_test_batch_end(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,  # noqa: ARG002
         pl_module: BlinkLightningModule,
@@ -773,7 +773,7 @@ class TestStateReleaser(L.Callback):
     every reporter and the module itself have read the state.
     """
 
-    def on_test_end(  # ty: ignore[invalid-method-override]
+    def on_test_end(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,  # noqa: ARG002
         pl_module: BlinkLightningModule,
@@ -893,7 +893,7 @@ class EventReport(L.Callback):
         self.fitted_threshold: float | None = None
         self.fitted_low_ratio: float | None = None
 
-    def on_validation_epoch_end(  # ty: ignore[invalid-method-override]
+    def on_validation_epoch_end(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,  # noqa: ARG002
         pl_module: BlinkLightningModule,
@@ -1185,7 +1185,7 @@ class EventReport(L.Callback):
             return None
         return self.operating_point * self.fitted_low_ratio
 
-    def on_test_epoch_end(  # ty: ignore[invalid-method-override]
+    def on_test_epoch_end(  # ty: ignore[incompatible-method-override]
         self,
         trainer: L.Trainer,  # noqa: ARG002
         pl_module: BlinkLightningModule,

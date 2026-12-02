@@ -173,7 +173,7 @@ preprocess = [
 
 dev = [
   "ruff",
-  "ty",
+  "ty>=1.0",
   "coverage",
   "pre-commit",
 ]
@@ -338,7 +338,7 @@ exclude = ["blinklinmult/preprocess", "blinklinmult/paper/_linmult"]
 # that need them (see the packaging note above `[tool.hatch.build.targets.wheel]`).
 # Whether they resolve depends on which extras are installed: a full local dev
 # environment pulls opencv in transitively, while CI installs a narrower set and
-# does not. The `ty: ignore[unresolved-import]` comments on those imports are
+# does not. The `ty: ignore[import-not-found]` comments on those imports are
 # therefore load-bearing in CI and redundant locally, so the "unused directive"
 # warning fires in exactly one of the two. Disable it rather than let the same
 # source tree pass one environment and fail the other.

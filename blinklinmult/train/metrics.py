@@ -448,9 +448,9 @@ class BlinkMetrics(Metric):
         ValueError: If the threshold is outside ``(0, 1)``.
     """
 
-    is_differentiable: bool = False
-    higher_is_better: bool = True
-    full_state_update: bool = False
+    is_differentiable: bool = False  # ty: ignore[incompatible-mutable-override]
+    higher_is_better: bool = True  # ty: ignore[incompatible-mutable-override]
+    full_state_update: bool = False  # ty: ignore[incompatible-mutable-override]
 
     def __init__(self, target_name: str, threshold: float = DEFAULT_THRESHOLD):
         super().__init__()
@@ -533,10 +533,10 @@ class BlinkMetrics(Metric):
         # times, at batch ~15 400 each time, while the raw data is only 0.09 GB.
         # Dropping the allocator cache more often did not help, because the
         # references are live rather than cached.
-        self.probability.append(probability.detach().flatten().cpu())  # ty: ignore[unresolved-attribute, call-non-callable]
-        self.target.append(target.detach().flatten().cpu())  # ty: ignore[unresolved-attribute, call-non-callable]
-        self.mask.append(mask.detach().flatten().cpu())  # ty: ignore[unresolved-attribute, call-non-callable]
-        self.group.append(groups.detach().cpu())  # ty: ignore[unresolved-attribute, call-non-callable]
+        self.probability.append(probability.detach().flatten().cpu())  # ty: ignore[missing-union-attribute, not-callable]
+        self.target.append(target.detach().flatten().cpu())  # ty: ignore[missing-union-attribute, not-callable]
+        self.mask.append(mask.detach().flatten().cpu())  # ty: ignore[missing-union-attribute, not-callable]
+        self.group.append(groups.detach().cpu())  # ty: ignore[missing-union-attribute, not-callable]
 
     def restore(
         self,
@@ -583,10 +583,10 @@ class BlinkMetrics(Metric):
             )
 
         self.window_length = int(window_length)
-        self.probability.append(probability.flatten())  # ty: ignore[unresolved-attribute, call-non-callable]
-        self.target.append(target.flatten())  # ty: ignore[unresolved-attribute, call-non-callable]
-        self.mask.append(mask.flatten())  # ty: ignore[unresolved-attribute, call-non-callable]
-        self.group.append(group.flatten())  # ty: ignore[unresolved-attribute, call-non-callable]
+        self.probability.append(probability.flatten())  # ty: ignore[missing-union-attribute, not-callable]
+        self.target.append(target.flatten())  # ty: ignore[missing-union-attribute, not-callable]
+        self.mask.append(mask.flatten())  # ty: ignore[missing-union-attribute, not-callable]
+        self.group.append(group.flatten())  # ty: ignore[missing-union-attribute, not-callable]
 
     def _state_device(self) -> torch.device:
         """Device the accumulated state lives on.
