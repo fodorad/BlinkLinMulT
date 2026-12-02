@@ -360,7 +360,7 @@ def _video_metadata(path: str | Path) -> tuple[float, int]:
         Exception: Any probe failure, translated by the caller.
     """
     try:
-        from exordium.video.core.io import (  # ty: ignore[unresolved-import]
+        from exordium.video.core.io import (  # ty: ignore[import-not-found]
             get_video_metadata,
         )
     except ImportError:
@@ -369,7 +369,7 @@ def _video_metadata(path: str | Path) -> tuple[float, int]:
         meta = get_video_metadata(path)
         return float(meta.get("fps") or 25.0), int(meta.get("num_frames") or 0)
 
-    import cv2  # ty: ignore[unresolved-import]
+    import cv2  # ty: ignore[import-not-found]
 
     capture = cv2.VideoCapture(str(path))
     if not capture.isOpened():
@@ -403,14 +403,14 @@ def _decode_frames(path: str | Path, first: int, stop: int) -> np.ndarray:
         Exception: Any decode failure, translated by the caller.
     """
     try:
-        from exordium.video.core.io import load_video  # ty: ignore[unresolved-import]
+        from exordium.video.core.io import load_video  # ty: ignore[import-not-found]
     except ImportError:
         pass
     else:
         frames, _ = load_video(path, start_frame=first, end_frame=stop)
         return frames.cpu().numpy() if hasattr(frames, "cpu") else np.asarray(frames)
 
-    import cv2  # ty: ignore[unresolved-import]
+    import cv2  # ty: ignore[import-not-found]
 
     capture = cv2.VideoCapture(str(path))
     if not capture.isOpened():
@@ -615,7 +615,7 @@ def run(
             f"{detector.spec.model_id!r} needs corpus feature statistics; pass stats=..."
         )
 
-    import cv2  # ty: ignore[unresolved-import]
+    import cv2  # ty: ignore[import-not-found]
 
     total_stages = 7
     image_size = detector.spec.image_size
@@ -684,14 +684,14 @@ def run(
             # `_resolve_pipeline` pairs the geometric route with the fast
             # locator, whose `head_pose` reads the keypoints already detected.
             angles = (
-                locator.head_pose(detection)  # ty: ignore[unresolved-attribute]
+                locator.head_pose(detection)  # ty: ignore[missing-union-attribute]
                 if detection is not None
                 else np.zeros(3, np.float32)
             )
         else:
             # Likewise, 6DRepNet only runs on the precise route, where the
             # extractor is built.
-            angles = extractor.head_pose(frame)  # ty: ignore[unresolved-attribute]
+            angles = extractor.head_pose(frame)  # ty: ignore[missing-union-attribute]
         results[index].pose = angles
         if not np.any(angles):
             pose_failed += 1

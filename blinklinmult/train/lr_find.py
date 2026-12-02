@@ -164,7 +164,7 @@ def find_lr(
         color="red",
         fontweight="bold",
     )
-    fig.savefig(output_path)  # ty: ignore[unresolved-attribute]
+    fig.savefig(output_path)  # ty: ignore[missing-union-attribute]
     logger.info(f"Saved LR-vs-loss plot to {output_path}")
     logger.info(f"Suggested lr: {suggestion:.2e}")
     logger.info(
