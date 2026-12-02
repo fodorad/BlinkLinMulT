@@ -478,7 +478,7 @@ class BlinkLightningModule(L.LightningModule):
         new_optimizer = replace(self.train_config.optimizer, lr=value)
         self.train_config = replace(self.train_config, optimizer=new_optimizer)
 
-    def configure_optimizers(self) -> dict[str, Any]:  # ty: ignore[invalid-method-override]
+    def configure_optimizers(self) -> dict[str, Any]:  # ty: ignore[incompatible-method-override]
         """Build the optimizer and LR schedule.
 
         Returns:
