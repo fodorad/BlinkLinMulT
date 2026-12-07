@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.2](https://github.com/fodorad/BlinkLinMulT/compare/v2.1.1...v2.1.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **types:** adopt ty 1.0 rule names and union-attribute checks ([#30](https://github.com/fodorad/BlinkLinMulT/issues/30)) ([406186d](https://github.com/fodorad/BlinkLinMulT/commit/406186dec4da8ba4fe7a57e5a825a478a34462ee))
+
 ## [2.1.1](https://github.com/fodorad/BlinkLinMulT/compare/v2.1.0...v2.1.1) (2026-09-08)
 
 
